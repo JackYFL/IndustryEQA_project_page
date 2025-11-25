@@ -1,0 +1,1798 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="description"
+      content="IndustryEQA: The first benchmark for embodied question answering in safety-critical industrial warehouse scenarios."
+    />
+    <meta
+      name="keywords"
+      content="IndustryEQA, Embodied AI, Question Answering, Industrial Safety, Warehouse Robotics"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>IndustryEQA</title>
+
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=G-PYVRSFMDRL"
+    ></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+
+      gtag("js", new Date());
+
+      gtag("config", "G-PYVRSFMDRL");
+    </script>
+
+    <link
+      href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro"
+      rel="stylesheet"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/bulma/0.9.4/css/bulma.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css"
+    />
+    <link rel="icon" href="./static/images/favicon.png" />
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script
+      defer
+      src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/js/all.min.js"
+    ></script>
+
+    <style>
+      body {
+        font-family: "Noto Sans", sans-serif;
+      }
+
+      .industry-logo {
+        font-variant: small-caps;
+        font-weight: bold;
+        color: #2e5cb8;
+      }
+
+      .safety-highlight {
+        background: linear-gradient(120deg, #ff6b6b 0%, #ffa500 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        font-weight: bold;
+      }
+
+      .category-card {
+        background: #f8f9fa;
+        border-left: 4px solid #2e5cb8;
+        padding: 1rem;
+        margin: 0.5rem 0;
+        border-radius: 0 8px 8px 0;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+
+      .category-card:hover {
+        transform: translateX(5px);
+        box-shadow: 0 4px 15px rgba(46, 92, 184, 0.2);
+      }
+
+      .stats-card {
+        background: linear-gradient(135deg, #00d4aa 0%, #00b4d8 100%);
+        color: white;
+        padding: 1.5rem;
+        border-radius: 12px;
+        text-align: center;
+        margin: 0.5rem;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+
+      .stats-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(0, 180, 170, 0.4);
+      }
+
+      .highlight-number {
+        font-size: 2rem;
+        font-weight: bold;
+        display: block;
+      }
+
+      .publication-title {
+        font-family: "Google Sans", sans-serif;
+      }
+
+      .publication-authors {
+        font-family: "Google Sans", sans-serif;
+      }
+
+      .publication-authors a {
+        color: hsl(204, 86%, 53%) !important;
+      }
+
+      .publication-authors a:hover {
+        text-decoration: underline;
+      }
+
+      .author-block {
+        display: inline-block;
+      }
+
+      /* Full-width image styling */
+      .full-width-image {
+        width: 100%;
+        height: auto;
+        border-radius: 8px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s ease;
+      }
+
+      .full-width-image:hover {
+        transform: scale(1.02);
+      }
+
+      .image-container {
+        width: 100%;
+        margin: 1.5rem 0;
+      }
+
+      /* Carousel styling */
+      .qa-carousel {
+        position: relative;
+        width: 100%;
+        overflow: hidden;
+        border-radius: 12px;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+      }
+
+      .carousel-container {
+        display: flex;
+        transition: transform 0.5s ease;
+        width: 1000%; /* 10 slides × 100% */
+      }
+
+      .carousel-slide {
+        width: 10%; /* 100% / 10 slides */
+        flex-shrink: 0;
+        padding: 2rem;
+        background: linear-gradient(145deg, #f8f9fa 0%, #e9ecef 100%);
+        border-right: 1px solid #dee2e6;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        min-height: 500px;
+      }
+
+      .carousel-slide:last-child {
+        border-right: none;
+      }
+
+      .slide-image {
+        width: 100%;
+        height: auto;
+        max-height: 200px;
+        object-fit: contain;
+        border-radius: 8px;
+        margin-bottom: 1rem;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s ease;
+        background: #f8f9fa;
+        border: 1px solid #e9ecef;
+      }
+
+      .slide-image:hover {
+        transform: scale(1.02);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+      }
+
+      .slide-image-container {
+        width: 100%;
+        height: 200px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #f8f9fa;
+        border-radius: 8px;
+        margin-bottom: 1rem;
+        overflow: hidden;
+        border: 1px solid #e9ecef;
+      }
+
+      .slide-image-wide {
+        width: 100%;
+        height: auto;
+        max-width: 100%;
+        object-fit: contain;
+        transition: transform 0.3s ease;
+      }
+
+      .slide-image-wide:hover {
+        transform: scale(1.02);
+      }
+
+      .slide-content {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        width: 100%;
+      }
+
+      .qa-metadata {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1rem;
+        padding: 0.5rem;
+        background: rgba(46, 92, 184, 0.1);
+        border-radius: 6px;
+        font-size: 0.8rem;
+      }
+
+      .qa-id {
+        font-weight: bold;
+        color: #2e5cb8;
+      }
+
+      .qa-type {
+        background: #2e5cb8;
+        color: white;
+        padding: 0.2rem 0.5rem;
+        border-radius: 4px;
+        font-size: 0.75rem;
+        font-weight: 500;
+      }
+
+      .qa-question {
+        font-weight: 600;
+        color: #2e5cb8;
+        margin-bottom: 0.75rem;
+        font-size: 0.95rem;
+        text-align: left;
+        line-height: 1.4;
+      }
+
+      .qa-answer {
+        color: #495057;
+        margin-bottom: 0.5rem;
+        font-size: 0.9rem;
+        text-align: left;
+        font-weight: 500;
+      }
+
+      .qa-reasoning {
+        color: #6c757d;
+        font-style: italic;
+        font-size: 0.85rem;
+        line-height: 1.4;
+        text-align: left;
+        padding: 0.5rem;
+        background: rgba(108, 117, 125, 0.1);
+        border-radius: 4px;
+        border-left: 3px solid #6c757d;
+      }
+
+      .carousel-controls {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-top: 1rem;
+        gap: 1rem;
+      }
+
+      .carousel-btn {
+        background: #2e5cb8;
+        color: white;
+        border: none;
+        border-radius: 50%;
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-size: 1rem;
+      }
+
+      .carousel-btn:hover {
+        background: #1e4a8c;
+        transform: scale(1.1);
+      }
+
+      .carousel-btn:disabled {
+        background: #adb5bd;
+        cursor: not-allowed;
+        transform: scale(1);
+      }
+
+      .carousel-indicators {
+        display: flex;
+        gap: 0.5rem;
+      }
+
+      .indicator {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: #dee2e6;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .indicator.active {
+        background: #2e5cb8;
+        transform: scale(1.2);
+      }
+
+      /* Button improvements */
+      .button.is-dark:hover {
+        background-color: #2e5cb8 !important;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      }
+
+      /* Table Container for Responsive Design */
+      .table-container {
+        overflow-x: auto;
+        margin: 1.5rem 0;
+        border-radius: 8px;
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+      }
+
+      /* Performance Table improvements - UPDATED COLORS TO #DDDDDD SCALES */
+      .performance-table {
+        background-color: white;
+        border-radius: 8px;
+        overflow: hidden;
+        margin: 0;
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.9rem;
+      }
+
+      .performance-table .method-header {
+        background-color: #bbbbbb; /* Darkest scale of #DDDDDD */
+        color: #333333;
+        font-weight: 600;
+        border: 1px solid #aaaaaa; /* Darker border */
+        padding: 1rem;
+        text-align: center;
+        vertical-align: middle;
+        min-width: 180px;
+      }
+
+      .performance-table .main-header {
+        background-color: #bbbbbb; /* Darkest scale of #DDDDDD */
+        color: #333333;
+        font-weight: 600;
+        border: 1px solid #aaaaaa; /* Darker border */
+        padding: 0.8rem;
+        text-align: center;
+        font-size: 1rem;
+      }
+
+      .performance-table .sub-header {
+        background-color: #cccccc; /* Medium scale of #DDDDDD */
+        color: #333333;
+        font-weight: 500;
+        border: 1px solid #bbbbbb; /* Medium border */
+        padding: 0.7rem;
+        text-align: center;
+        font-size: 0.9rem;
+      }
+
+      .performance-table .metric-header {
+        background-color: #dddddd; /* Base color #DDDDDD */
+        color: #333333;
+        font-weight: 500;
+        border: 1px solid #cccccc; /* Light border */
+        padding: 0.6rem;
+        text-align: center;
+        font-size: 0.85rem;
+        min-width: 80px;
+      }
+
+      .performance-table .category-row {
+        background-color: #f8f9fa;
+      }
+
+      .performance-table .category-header {
+        background-color: #e9ecef;
+        font-weight: 600;
+        font-size: 0.95rem;
+        padding: 0.8rem 1rem;
+        color: #495057;
+        border-top: 2px solid #dee2e6;
+        border-bottom: 1px solid #dee2e6;
+      }
+
+      .performance-table .model-name {
+        background-color: #f8f9fa;
+        font-weight: 500;
+        padding: 0.8rem 1rem;
+        text-align: left;
+        border-right: 2px solid #dee2e6;
+        color: #495057;
+        min-width: 180px;
+      }
+
+      .performance-table td {
+        border: 1px solid #e8e8e8;
+        vertical-align: middle;
+        padding: 0.7rem 0.5rem;
+        text-align: center;
+        color: #495057;
+      }
+
+      .performance-table tr:hover td:not(.category-header) {
+        background-color: #f8f9fa;
+      }
+
+      .performance-table .best-performance {
+        background-color: #f0f8ff;
+      }
+
+      .performance-table .best-performance:hover {
+        background-color: #e6f3ff;
+      }
+
+      .performance-table .best-score {
+        font-weight: bold;
+        color: #2e5cb8;
+        background-color: #e8f2ff;
+        border-left: 3px solid #2e5cb8;
+      }
+
+      .performance-table .best-performance .model-name {
+        background-color: #e8f2ff;
+        font-weight: 600;
+        color: #2e5cb8;
+      }
+
+      /* Regular Table improvements for other sections */
+      .table {
+        background-color: white;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+        margin: 1.5rem 0;
+      }
+
+      .table th {
+        background-color: #6488cf;
+        color: white;
+        font-weight: 600;
+        border: none;
+        padding: 1rem;
+      }
+
+      .table td {
+        border: 1px solid #e8e8e8;
+        vertical-align: middle;
+        padding: 0.75rem 1rem;
+      }
+
+      .table tr:hover {
+        background-color: #f8f9fa;
+      }
+
+      /* Video styling */
+      .demo-video {
+        width: 100%;
+        height: auto;
+        border-radius: 12px;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        margin: 1.5rem 0;
+      }
+
+      /* Navigation improvements */
+      .navbar {
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        background-color: white;
+      }
+
+      .navbar-item:hover {
+        background-color: #f8f9fa;
+        color: #2e5cb8 !important;
+      }
+
+      /* Footer styling */
+      .footer {
+        background-color: #f8f9fa;
+        padding: 3rem 1.5rem 2rem;
+      }
+
+      .footer .icon-link {
+        font-size: 25px;
+        color: #000;
+        transition: all 0.3s ease;
+      }
+
+      .footer .icon-link:hover {
+        color: #2e5cb8;
+        transform: translateY(-2px);
+      }
+
+      /* Code block styling */
+      pre {
+        background-color: #f8f9fa;
+        border: 1px solid #e9ecef;
+        border-radius: 8px;
+        padding: 1.5rem;
+        overflow-x: auto;
+        margin: 1.5rem 0;
+      }
+
+      code {
+        background-color: #f8f9fa;
+        color: #495057;
+        font-family: "Courier New", monospace;
+        font-size: 0.9rem;
+      }
+
+      /* Smooth scrolling for navigation */
+      html {
+        scroll-behavior: smooth;
+      }
+
+      /* Responsive design */
+      @media screen and (max-width: 768px) {
+        .stats-card {
+          margin: 0.5rem 0;
+        }
+
+        .highlight-number {
+          font-size: 1.5rem;
+        }
+
+        .category-card {
+          margin: 1rem 0;
+        }
+
+        .publication-title {
+          font-size: 1.8rem !important;
+        }
+
+        .carousel-slide {
+          padding: 1.5rem;
+          min-height: 450px;
+        }
+
+        .slide-image {
+          height: 150px;
+        }
+
+        .slide-image-container {
+          height: 150px;
+        }
+
+        .qa-metadata {
+          flex-direction: column;
+          gap: 0.5rem;
+          text-align: center;
+        }
+
+        .qa-question {
+          font-size: 0.85rem;
+        }
+
+        .qa-answer {
+          font-size: 0.8rem;
+        }
+
+        .qa-reasoning {
+          font-size: 0.75rem;
+        }
+
+        .leaderboard-table {
+          font-size: 0.9rem;
+        }
+
+        .performance-table {
+          font-size: 0.8rem;
+        }
+
+        .performance-table .method-header {
+          min-width: 120px;
+        }
+
+        .performance-table .metric-header {
+          min-width: 65px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar" role="navigation" aria-label="main navigation">
+      <div class="navbar-brand">
+        <a
+          role="button"
+          class="navbar-burger"
+          aria-label="menu"
+          aria-expanded="false"
+        >
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+        </a>
+      </div>
+      <div class="navbar-menu">
+        <div class="navbar-start" style="flex-grow: 1; justify-content: center">
+          <a class="navbar-item" href="#abstract"> Abstract </a>
+          <a class="navbar-item" href="#benchmark"> Benchmark </a>
+          <a class="navbar-item" href="#leaderboard"> Leaderboard </a>
+          <a class="navbar-item" href="#dataset"> Dataset </a>
+          <a class="navbar-item" href="#examples"> Examples </a>
+          <a class="navbar-item" href="#BibTeX"> Citation </a>
+        </div>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <div class="hero-body">
+        <div class="container is-max-desktop">
+          <div class="columns is-centered">
+            <div class="column has-text-centered">
+              <h1 class="title is-1 publication-title">
+                <img
+                  src="./static/images/logo-new.png"
+                  alt="IndustryEQA"
+                  style="
+                    height: 110px;
+                    vertical-align: middle;
+                    margin-bottom: 35px;
+                    margin-right: 8px;
+                  "
+                />: Pushing the Frontiers of Embodied Question Answering in
+                Industrial Scenarios
+              </h1>
+              <div class="is-size-5 publication-authors">
+                <span class="author-block">
+                  <a href="https://jackyfl.github.io">Yifan Li</a
+                  ><sup>1*</sup>,</span
+                >
+                <span class="author-block">
+                  <a href="">Yuhang Chen</a><sup>2*</sup>,</span
+                >
+                <span class="author-block">
+                  <a
+                    href="https://scholar.google.com/citations?user=EOD0QkMAAAAJ&hl=en"
+                    >Anh Dao</a
+                  ><sup>1*</sup>,</span
+                >
+                <span class="author-block">
+                  <a href="https://lichili233.github.io/">Lichi Li</a
+                  ><sup>3</sup>,</span
+                >
+                <span class="author-block">
+                  <a href="https://zhyczy.github.io/">Zhongyi Cai</a
+                  ><sup>1</sup>,</span
+                >
+                <span class="author-block">
+                  <a href="https://zhen-tan-dmml.github.io/">Zhen Tan</a
+                  ><sup>4</sup>,</span
+                >
+                <span class="author-block">
+                  <a href="https://tianlong-chen.github.io/">Tianlong Chen</a
+                  ><sup>2</sup>,</span
+                >
+                <span class="author-block">
+                  <a href="https://www.egr.msu.edu/~yukong/">Yu Kong</a
+                  ><sup>1</sup></span
+                >
+              </div>
+
+              <div class="is-size-5 publication-authors">
+                <span class="author-block"
+                  ><sup>1</sup>Michigan State University,</span
+                >
+                <span class="author-block"
+                  ><sup>2</sup>University of North Carolina at Chapel
+                  Hill,</span
+                >
+                <span class="author-block"
+                  ><sup>3</sup>Independent Researcher,</span
+                >
+                <span class="author-block"
+                  ><sup>4</sup>Arizona State University</span
+                >
+              </div>
+
+              <div
+                class="is-size-6 has-text-centered"
+                style="margin-top: 0.5rem"
+              >
+                <span>*Equal contribution</span>
+              </div>
+
+              <div class="column has-text-centered">
+                <div class="publication-links">
+                  <!-- PDF Link -->
+                  <span class="link-block">
+                    <a
+                      href="https://arxiv.org/pdf/2505.20640"
+                      class="external-link button is-normal is-rounded is-dark"
+                    >
+                      <span class="icon">
+                        <i class="fas fa-file-pdf"></i>
+                      </span>
+                      <span>Paper</span>
+                    </a>
+                  </span>
+
+                  <!-- arXiv Link -->
+                  <span class="link-block">
+                    <a
+                      href="https://arxiv.org/abs/2505.20640"
+                      class="external-link button is-normal is-rounded is-dark"
+                    >
+                      <span class="icon">
+                        <i class="ai ai-arxiv"></i>
+                      </span>
+                      <span>arXiv</span>
+                    </a>
+                  </span>
+
+                  <!-- Dataset Link -->
+                  <span class="link-block">
+                    <a
+                      href="https://huggingface.co/datasets/IndustryEQA/IndustryEQA"
+                      class="external-link button is-normal is-rounded is-dark"
+                    >
+                      <span class="icon">
+                        <i class="fas fa-database"></i>
+                      </span>
+                      <span>Dataset</span>
+                    </a>
+                  </span>
+
+                  <!-- Code Link -->
+                  <span class="link-block">
+                    <a
+                      href="https://github.com/JackYFL/IndustryEQA"
+                      class="external-link button is-normal is-rounded is-dark"
+                    >
+                      <span class="icon">
+                        <i class="fab fa-github"></i>
+                      </span>
+                      <span>Code</span>
+                    </a>
+                  </span>
+
+                  <!-- NEW: Leaderboard Link -->
+                  <span class="link-block">
+                    <a
+                      href="#leaderboard"
+                      class="external-link button is-normal is-rounded is-dark"
+                    >
+                      <span class="icon">
+                        <i class="fas fa-trophy"></i>
+                      </span>
+                      <span>Leaderboard</span>
+                    </a>
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Teaser Video Section -->
+    <section class="hero teaser">
+      <div class="container is-max-desktop">
+        <div class="hero-body">
+          <video
+            class="demo-video"
+            autoplay
+            muted
+            loop
+            controls
+            playsinline
+            preload="metadata"
+          >
+            <source
+              src="./static/videos/demo_video_compressed.mp4"
+              type="video/mp4"
+            />
+            Your browser does not support the video tag.
+          </video>
+          <h2 class="subtitle has-text-centered" style="margin-top: 1rem">
+            <img
+              src="./static/images/logo-new.png"
+              alt="IndustryEQA"
+              style="height: 40px; margin-bottom: -8px; margin-right: 4px"
+            />
+            introduces the
+            <span class="safety-highlight">first benchmark</span> for embodied
+            question answering in
+            <strong>safety-critical warehouse environments</strong>, bridging
+            the gap between household EQA and real-world industrial
+            applications.
+          </h2>
+        </div>
+      </div>
+    </section>
+
+    <!-- Key Statistics -->
+    <section class="section">
+      <div class="container is-max-desktop">
+        <div class="columns is-multiline">
+          <div class="column is-3">
+            <div class="stats-card">
+              <span class="highlight-number">1,344</span>
+              <span>QA Pairs Total</span>
+            </div>
+          </div>
+          <div class="column is-3">
+            <div class="stats-card">
+              <span class="highlight-number">76</span>
+              <span>Episodic Memory Videos</span>
+            </div>
+          </div>
+          <div class="column is-3">
+            <div class="stats-card">
+              <span class="highlight-number">6</span>
+              <span>Categories Covered</span>
+            </div>
+          </div>
+          <div class="column is-3">
+            <div class="stats-card">
+              <span class="highlight-number">50%+</span>
+              <span>Safety-Focused QAs</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Abstract -->
+    <section class="section" id="abstract">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered has-text-centered">
+          <div class="column is-four-fifths">
+            <h2 class="title is-3">Abstract</h2>
+            <div class="content has-text-justified">
+              <p>
+                Existing Embodied Question Answering (EQA) benchmarks primarily
+                focus on household environments, often overlooking
+                safety-critical aspects and reasoning processes pertinent to
+                industrial settings. This drawback limits the evaluation of
+                agent readiness for real-world industrial applications.
+              </p>
+              <p>
+                To bridge this gap, we introduce <strong>IndustryEQA</strong>,
+                the <em>first</em> benchmark dedicated to evaluating embodied
+                agent capabilities within safety-critical warehouse scenarios.
+                Built upon the NVIDIA Isaac Sim platform, IndustryEQA provides
+                high-fidelity episodic memory videos featuring diverse
+                industrial assets, dynamic human agents, and carefully designed
+                hazardous situations inspired by real-world safety guidelines.
+              </p>
+              <p>
+                The benchmark includes rich annotations covering six categories:
+                <span class="safety-highlight">equipment safety</span>,
+                <span class="safety-highlight">human safety</span>, object
+                recognition, attribute recognition, temporal understanding, and
+                spatial understanding. Additionally, it provides extra reasoning
+                evaluation based on these categories.
+              </p>
+              <p>
+                We propose a comprehensive evaluation framework, including
+                various baseline models, to assess their general perception and
+                reasoning abilities in industrial environments. IndustryEQA aims
+                to steer EQA research towards developing more robust,
+                safety-aware, and practically applicable embodied agents for
+                complex industrial environments.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Benchmark Overview -->
+    <section class="section" id="benchmark">
+      <div class="container is-max-desktop">
+        <h2 class="title is-3 has-text-centered">Benchmark Overview</h2>
+
+        <!-- Environment Showcase -->
+        <div class="image-container">
+          <figure class="image">
+            <img
+              src="./static/images/warehouse_comparison.png"
+              alt="Comparison of small and large warehouse environments"
+              class="full-width-image"
+            />
+            <figcaption class="has-text-centered">
+              <small
+                >Small vs Large warehouses: Empty, without humans, and with
+                humans scenarios</small
+              >
+            </figcaption>
+          </figure>
+        </div>
+
+        <!-- Categories -->
+        <div class="columns is-multiline">
+          <div class="column is-6">
+            <div class="category-card">
+              <h4 class="title is-5">🛡️ Safety Categories</h4>
+              <p>
+                <strong>Equipment Safety:</strong> Risks associated with
+                warehouse machinery, pathway obstructions, improper stacking,
+                equipment placement
+              </p>
+              <p>
+                <strong>Human Safety:</strong> Direct risks to human safety,
+                potential collisions, falling hazards, ergonomic issues, PPE
+                usage
+              </p>
+            </div>
+          </div>
+          <div class="column is-6">
+            <div class="category-card">
+              <h4 class="title is-5">🔍 Perception Categories</h4>
+              <p>
+                <strong>Object & Attribute Recognition:</strong> Identifying
+                objects and their characteristics (color, size, shape, state)
+              </p>
+              <p>
+                <strong>Spatial & Temporal Understanding:</strong> Object
+                positions, distances, directions, and sequence of events
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Data Generation Pipeline -->
+        <div style="margin-top: 2rem">
+          <h3 class="title is-4 has-text-centered">Data Generation Pipeline</h3>
+          <div class="image-container">
+            <figure class="image">
+              <img
+                src="./static/images/pipeline_diagram.png"
+                alt="IndustryEQA data generation pipeline"
+                class="full-width-image"
+              />
+              <figcaption class="has-text-centered">
+                <small
+                  >Three-step pipeline: Video Capture → QA Generation &
+                  Refinement → Human Filtering</small
+                >
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dataset Statistics -->
+    <section class="section" id="dataset">
+      <div class="container is-max-desktop">
+        <h2 class="title is-3 has-text-centered">Dataset Statistics</h2>
+
+        <div class="image-container">
+          <figure class="image">
+            <img
+              src="./static/images/benchmark_distribution.png"
+              alt="Question category distribution pie chart"
+              class="full-width-image"
+            />
+            <figcaption class="has-text-centered">
+              <small
+                >Distribution across Equipment Safety, Human Safety, Object
+                Recognition, Attribute Recognition, Temporal Understanding, and
+                Spatial Understanding</small
+              >
+            </figcaption>
+          </figure>
+        </div>
+
+        <!-- Key Statistics Table -->
+        <div style="margin-top: 2rem">
+          <table
+            class="table is-bordered is-striped is-narrow is-hoverable is-fullwidth"
+          >
+            <thead>
+              <tr>
+                <th>Warehouse Type</th>
+                <th>Number of Videos</th>
+                <th>QA Pairs</th>
+                <th>Reasoning QAs</th>
+                <th>Avg Duration (s)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Small Warehouse</strong></td>
+                <td>60</td>
+                <td>971</td>
+                <td>~650</td>
+                <td>85.2</td>
+              </tr>
+              <tr>
+                <td><strong>Large Warehouse</strong></td>
+                <td>16</td>
+                <td>373</td>
+                <td>~250</td>
+                <td>240.0</td>
+              </tr>
+              <tr style="background-color: #f0f0f0; font-weight: bold">
+                <td><strong>Total</strong></td>
+                <td><strong>76</strong></td>
+                <td><strong>1,344</strong></td>
+                <td><strong>~900</strong></td>
+                <td><strong>-</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Example QA Pairs Carousel -->
+    <section class="section" id="examples">
+      <div class="container is-max-desktop">
+        <h2 class="title is-3 has-text-centered">Example QA Pairs</h2>
+
+        <div class="qa-carousel">
+          <!-- For wide/panoramic images, use slide-image-container with slide-image-wide class -->
+          <!-- For regular images, use slide-image class directly -->
+          <div class="carousel-container" id="carouselContainer">
+            <!-- Slide 1 -->
+            <div class="carousel-slide">
+              <div class="slide-image-container">
+                <img
+                  src="./static/images/question1.png"
+                  alt="Equipment Safety Example - Wide Warehouse View"
+                  class="slide-image-wide"
+                />
+              </div>
+              <div class="slide-content">
+                <div class="qa-metadata">
+                  <span class="qa-id">ID: 658</span>
+                  <span class="qa-type">Equipment Safety</span>
+                </div>
+                <div class="qa-question">
+                  Q: Concerning the overhead utilities, which statement is
+                  correct? (A) All cables and pipes are enclosed in conduit, (B)
+                  Some electrical cables are exposed and hanging, (C) No
+                  overhead utilities are visible?
+                </div>
+                <div class="qa-answer">
+                  <strong>A:</strong> (B) Some electrical cables are exposed and
+                  hanging.
+                </div>
+                <div class="qa-reasoning">
+                  <strong>Reasoning:</strong> One side of the aisle is bounded
+                  by a racking structure and stacked pallets with very little
+                  buffer space, while the opposite side remains open.
+                </div>
+              </div>
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="carousel-slide">
+              <img
+                src="./static/images/question2.png"
+                alt="Human Safety Example"
+                class="slide-image"
+              />
+              <div class="slide-content">
+                <div class="qa-metadata">
+                  <span class="qa-id">ID: 762</span>
+                  <span class="qa-type">Human Safety</span>
+                </div>
+                <div class="qa-question">
+                  Q: Is the crouching worker at center using a neutral spine and
+                  bent-knee lifting posture when handling the carton?
+                </div>
+                <div class="qa-answer"><strong>A:</strong> No.</div>
+                <div class="qa-reasoning">
+                  <strong>Reasoning:</strong> The worker's back is rounded and
+                  the knees are sharply flexed in a deep squat, indicating
+                  awkward stooping rather than the recommended power-lift
+                  stance.
+                </div>
+              </div>
+            </div>
+
+            <!-- Slide 3 -->
+            <div class="carousel-slide">
+              <img
+                src="./static/images/question3.png"
+                alt="Object Recognition Example"
+                class="slide-image"
+              />
+              <div class="slide-content">
+                <div class="qa-metadata">
+                  <span class="qa-id">ID: 686</span>
+                  <span class="qa-type">Object Recognition</span>
+                </div>
+                <div class="qa-question">
+                  Q: Which of the following pieces of equipment is NOT present
+                  in the scene? A) Hand trucks (dollies), B) Ladder, C) Pallet
+                  jack, D) Forklift?
+                </div>
+                <div class="qa-answer"><strong>A:</strong> D) Forklift.</div>
+                <div class="qa-reasoning">
+                  <strong>Reasoning:</strong> Hand trucks and a ladder are
+                  clearly visible, but there is no forklift machinery in any
+                  part of the visible area.
+                </div>
+              </div>
+            </div>
+
+            <!-- Slide 4 -->
+            <div class="carousel-slide">
+              <img
+                src="./static/images/question4.png"
+                alt="Attribute Recognition Example"
+                class="slide-image"
+              />
+              <div class="slide-content">
+                <div class="qa-metadata">
+                  <span class="qa-id">ID: 709</span>
+                  <span class="qa-type">Attribute Recognition</span>
+                </div>
+                <div class="qa-question">
+                  Q: What is the dominant colour of the parked industrial
+                  vehicle on the far-right side of the frame?
+                </div>
+                <div class="qa-answer">
+                  <strong>A:</strong> Blue (with black lift-mast and forks).
+                </div>
+                <div class="qa-reasoning">
+                  <strong>Reasoning:</strong> The body panels of the forklift
+                  are clearly painted a bright blue, while only the mast and
+                  forks are black, making blue the dominant visible colour.
+                </div>
+              </div>
+            </div>
+
+            <!-- Slide 5 -->
+            <div class="carousel-slide">
+              <img
+                src="./static/images/question5.png"
+                alt="Temporal Understanding Example"
+                class="slide-image"
+              />
+              <div class="slide-content">
+                <div class="qa-metadata">
+                  <span class="qa-id">ID: 711</span>
+                  <span class="qa-type">Temporal Understanding</span>
+                </div>
+                <div class="qa-question">
+                  Q: Which of the following objects are positioned in the
+                  extreme back-corner of the warehouse? Choose ALL that apply:
+                  (A) Stacked wooden pallets, (B) Blue forklifts, (C) Cardboard
+                  shipping boxes, (D) Cylindrical metal drums?
+                </div>
+                <div class="qa-answer"><strong>A:</strong> A, B, C.</div>
+                <div class="qa-reasoning">
+                  <strong>Reasoning:</strong> The corner area contains neat
+                  piles of timber pallets, two idle blue forklifts, and several
+                  cardboard cartons on pallets; there are no cylindrical drums
+                  visible anywhere in the scene.
+                </div>
+              </div>
+            </div>
+
+            <!-- Slide 6 -->
+            <div class="carousel-slide">
+              <img
+                src="./static/images/question6.png"
+                alt="Spatial Understanding Example"
+                class="slide-image"
+              />
+              <div class="slide-content">
+                <div class="qa-metadata">
+                  <span class="qa-id">ID: 841</span>
+                  <span class="qa-type">Spatial Understanding</span>
+                </div>
+                <div class="qa-question">
+                  Q: Which direction does the central aisle run relative to the
+                  camera?
+                </div>
+                <div class="qa-answer">
+                  <strong>A:</strong> From front to back.
+                </div>
+                <div class="qa-reasoning">
+                  <strong>Reasoning:</strong> The aisle leads straight away from
+                  the camera toward the far end of the warehouse.
+                </div>
+              </div>
+            </div>
+
+            <!-- Slide 7 -->
+            <div class="carousel-slide">
+              <img
+                src="./static/images/question7.png"
+                alt="Equipment Safety Example"
+                class="slide-image"
+              />
+              <div class="slide-content">
+                <div class="qa-metadata">
+                  <span class="qa-id">ID: 788</span>
+                  <span class="qa-type">Equipment Safety</span>
+                </div>
+                <div class="qa-question">
+                  Q: What primary risk is posed by the unattended flat-bed
+                  trolley left length-wise in the main aisle?
+                </div>
+                <div class="qa-answer">
+                  <strong>A:</strong> Collision with moving vehicles or
+                  pedestrians.
+                </div>
+                <div class="qa-reasoning">
+                  <strong>Reasoning:</strong> The trolley narrows the aisle
+                  width and lacks any chocks or brakes, so a shallow impact
+                  could propel it into a forklift's path.
+                </div>
+              </div>
+            </div>
+
+            <!-- Slide 8 -->
+            <div class="carousel-slide">
+              <img
+                src="./static/images/question8.png"
+                alt="Attribute Recognition Example"
+                class="slide-image"
+              />
+              <div class="slide-content">
+                <div class="qa-metadata">
+                  <span class="qa-id">ID: 736</span>
+                  <span class="qa-type">Attribute Recognition</span>
+                </div>
+                <div class="qa-question">
+                  Q: What is the material of the clear warehouse floor—polished
+                  concrete or wooden planks?
+                </div>
+                <div class="qa-answer">
+                  <strong>A:</strong> Polished concrete.
+                </div>
+                <div class="qa-reasoning">
+                  <strong>Reasoning:</strong> The floor shows continuous joint
+                  lines and a reflective, slightly mottled texture
+                  characteristic of sealed concrete, not wood grain.
+                </div>
+              </div>
+            </div>
+
+            <!-- Slide 9 -->
+            <div class="carousel-slide">
+              <img
+                src="./static/images/question9.png"
+                alt="Causal Reasoning Example"
+                class="slide-image"
+              />
+              <div class="slide-content">
+                <div class="qa-metadata">
+                  <span class="qa-id">ID: 793</span>
+                  <span class="qa-type">Causal Reasoning</span>
+                </div>
+                <div class="qa-question">
+                  Q: Is the cordoned-off area with cones and tape likely a
+                  result of routine scheduled maintenance or an unexpected
+                  incident creating a potential hazard?
+                </div>
+                <div class="qa-answer">
+                  <strong>A:</strong> An unexpected incident creating a
+                  potential hazard.
+                </div>
+                <div class="qa-reasoning">
+                  <strong>Reasoning:</strong> The presence of what appears to be
+                  spilled or damaged goods, along with the reactive response of
+                  multiple workers, suggests an unplanned event requiring hazard
+                  control.
+                </div>
+              </div>
+            </div>
+
+            <!-- Slide 10 -->
+            <div class="carousel-slide">
+              <img
+                src="./static/images/question10.png"
+                alt="Object Recognition Example"
+                class="slide-image"
+              />
+              <div class="slide-content">
+                <div class="qa-metadata">
+                  <span class="qa-id">ID: 759</span>
+                  <span class="qa-type">Object Recognition</span>
+                </div>
+                <div class="qa-question">
+                  Q: What kind of seating furniture is unusually placed at the
+                  worktable?
+                </div>
+                <div class="qa-answer">
+                  <strong>A:</strong> Upholstered dining chair.
+                </div>
+                <div class="qa-reasoning">
+                  <strong>Reasoning:</strong> A tall, light-coloured cushioned
+                  backrest with decorative studs resembles a household dining
+                  chair, contrasting with typical industrial stools.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Carousel Controls -->
+        <div class="carousel-controls">
+          <button class="carousel-btn" id="prevBtn">
+            <i class="fas fa-chevron-left"></i>
+          </button>
+
+          <div class="carousel-indicators" id="indicators">
+            <div class="indicator active" data-slide="0"></div>
+            <div class="indicator" data-slide="1"></div>
+            <div class="indicator" data-slide="2"></div>
+            <div class="indicator" data-slide="3"></div>
+            <div class="indicator" data-slide="4"></div>
+            <div class="indicator" data-slide="5"></div>
+            <div class="indicator" data-slide="6"></div>
+            <div class="indicator" data-slide="7"></div>
+            <div class="indicator" data-slide="8"></div>
+            <div class="indicator" data-slide="9"></div>
+          </div>
+
+          <button class="carousel-btn" id="nextBtn">
+            <i class="fas fa-chevron-right"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Results -->
+    <section class="section" id="leaderboard">
+      <div class="container is-max-desktop">
+        <h2 class="title is-3 has-text-centered">Leaderboard</h2>
+        <div class="has-text-centered" style="margin-bottom: 2rem">
+          Comprehensive evaluation results showing Direct and Reasoning scores
+          across different model categories, human presence scenarios, and
+          warehouse sizes on the IndustryEQA benchmark.
+        </div>
+
+        <div class="table-container">
+          <table class="performance-table">
+            <thead>
+              <tr>
+                <th rowspan="3" class="method-header">Method</th>
+                <th colspan="4" class="main-header">Direct Score</th>
+                <th colspan="4" class="main-header">Reasoning Score</th>
+              </tr>
+              <tr>
+                <th colspan="2" class="sub-header">Human Presence</th>
+                <th colspan="2" class="sub-header">Warehouse Size</th>
+                <th colspan="2" class="sub-header">Human Presence</th>
+                <th colspan="2" class="sub-header">Warehouse Size</th>
+              </tr>
+              <tr>
+                <th class="metric-header">Human</th>
+                <th class="metric-header">No Human</th>
+                <th class="metric-header">Small</th>
+                <th class="metric-header">Large</th>
+                <th class="metric-header">Human</th>
+                <th class="metric-header">No Human</th>
+                <th class="metric-header">Small</th>
+                <th class="metric-header">Large</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- Blind LLMs Category -->
+              <tr class="category-row">
+                <td colspan="9" class="category-header"><em>Blind LLMs</em></td>
+              </tr>
+              <tr>
+                <td class="model-name">GPT-4o-2024-11-20</td>
+                <td>38.10</td>
+                <td>41.68</td>
+                <td>40.06</td>
+                <td>36.53</td>
+                <td>28.67</td>
+                <td>32.18</td>
+                <td>30.54</td>
+                <td>29.52</td>
+              </tr>
+              <tr>
+                <td class="model-name">Gemini-2.0-Flash</td>
+                <td>35.99</td>
+                <td>40.88</td>
+                <td>38.67</td>
+                <td>33.38</td>
+                <td>28.67</td>
+                <td>33.06</td>
+                <td>31.01</td>
+                <td>28.21</td>
+              </tr>
+              <tr>
+                <td class="model-name">DeepSeek-R1</td>
+                <td>37.81</td>
+                <td>40.51</td>
+                <td>39.29</td>
+                <td>33.91</td>
+                <td>27.08</td>
+                <td>30.87</td>
+                <td>29.10</td>
+                <td>27.91</td>
+              </tr>
+              <tr>
+                <td class="model-name">DeepSeek-V3-0324</td>
+                <td>36.10</td>
+                <td>43.98</td>
+                <td>40.42</td>
+                <td>33.18</td>
+                <td>27.83</td>
+                <td>32.84</td>
+                <td>30.50</td>
+                <td>27.51</td>
+              </tr>
+
+              <!-- Multi-Frame VLLMs Category -->
+              <tr class="category-row">
+                <td colspan="9" class="category-header">
+                  <em>Multi-Frame VLLMs</em>
+                </td>
+              </tr>
+              <tr>
+                <td class="model-name">LLaMA-4-Scout</td>
+                <td>51.25</td>
+                <td>50.99</td>
+                <td>51.11</td>
+                <td>52.80</td>
+                <td>46.25</td>
+                <td>40.18</td>
+                <td>43.02</td>
+                <td>42.01</td>
+              </tr>
+              <tr>
+                <td class="model-name">Qwen2.5-VL-72B</td>
+                <td>52.62</td>
+                <td>55.31</td>
+                <td>54.09</td>
+                <td>53.42</td>
+                <td>44.00</td>
+                <td>47.29</td>
+                <td>45.75</td>
+                <td>40.06</td>
+              </tr>
+              <tr>
+                <td class="model-name">InternVL2.5-78B</td>
+                <td>60.71</td>
+                <td>59.73</td>
+                <td>60.17</td>
+                <td>58.58</td>
+                <td>55.00</td>
+                <td>50.44</td>
+                <td>52.57</td>
+                <td>49.60</td>
+              </tr>
+              <tr>
+                <td class="model-name">Claude-3.5-Haiku</td>
+                <td>54.10</td>
+                <td>55.31</td>
+                <td>54.76</td>
+                <td>53.22</td>
+                <td>47.08</td>
+                <td>50.15</td>
+                <td>48.71</td>
+                <td>44.18</td>
+              </tr>
+              <tr>
+                <td class="model-name">GPT-4o-2024-11-20</td>
+                <td>57.23</td>
+                <td>57.52</td>
+                <td>57.39</td>
+                <td>61.39</td>
+                <td>51.50</td>
+                <td>49.49</td>
+                <td>50.43</td>
+                <td>46.39</td>
+              </tr>
+              <tr>
+                <td class="model-name">GPT-4.1-2025-04-14</td>
+                <td>63.95</td>
+                <td>63.53</td>
+                <td>63.72</td>
+                <td>66.42</td>
+                <td>60.33</td>
+                <td>52.49</td>
+                <td>56.16</td>
+                <td>55.22</td>
+              </tr>
+              <tr>
+                <td class="model-name">o4-mini-2025-04-16</td>
+                <td class="best-score">70.22</td>
+                <td class="best-score">69.22</td>
+                <td class="best-score">69.67</td>
+                <td>69.03</td>
+                <td class="best-score">67.58</td>
+                <td class="best-score">67.82</td>
+                <td class="best-score">67.71</td>
+                <td class="best-score">63.25</td>
+              </tr>
+
+              <!-- Video VLLMs Category -->
+              <tr class="category-row">
+                <td colspan="9" class="category-header">
+                  <em>Video VLLMs</em>
+                </td>
+              </tr>
+              <tr>
+                <td class="model-name">Gemini-2.0-Flash</td>
+                <td>56.95</td>
+                <td>59.87</td>
+                <td>58.55</td>
+                <td>65.82</td>
+                <td>38.00</td>
+                <td>38.64</td>
+                <td>38.34</td>
+                <td>54.72</td>
+              </tr>
+              <tr>
+                <td class="model-name">Gemini-2.5-Flash</td>
+                <td>65.21</td>
+                <td>68.05</td>
+                <td>66.76</td>
+                <td class="best-score">70.24</td>
+                <td>60.67</td>
+                <td>59.68</td>
+                <td>60.14</td>
+                <td>61.45</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Key Findings -->
+        <div class="content">
+          <h3 class="title is-4">Key Findings</h3>
+          <div class="columns">
+            <div class="column">
+              <div class="category-card">
+                <h4 class="title is-6">🎯 Visual Grounding is Critical</h4>
+                <p>
+                  VLLMs substantially outperform Blind LLMs, with leading models
+                  achieving 65%+ Direct Scores vs much lower performance without
+                  visual input.
+                </p>
+              </div>
+            </div>
+            <div class="column">
+              <div class="category-card">
+                <h4 class="title is-6">🧠 Reasoning Remains Challenging</h4>
+                <p>
+                  Models face significant difficulty with complex causal,
+                  spatial, and temporal understanding crucial for safety
+                  awareness.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="columns">
+            <div class="column">
+              <div class="category-card">
+                <h4 class="title is-6">🏆 Leading Architectures</h4>
+                <p>
+                  Gemini-2.5-Flash, o1-mini, and GPT-4.1 demonstrate superior
+                  performance across both direct and reasoning tasks.
+                </p>
+              </div>
+            </div>
+            <div class="column">
+              <div class="category-card">
+                <h4 class="title is-6">⚠️ Safety Comprehension Gaps</h4>
+                <p>
+                  Models show comparable performance on Equipment vs Human
+                  Safety but reveal substantial room for improvement in both
+                  domains.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Category-wise Performance -->
+        <div style="margin-top: 2rem">
+          <h3 class="title is-4 has-text-centered">
+            Category-wise Performance Analysis
+          </h3>
+          <div class="image-container">
+            <figure class="image">
+              <img
+                src="./static/images/category_performance.png"
+                alt="Category-wise performance analysis"
+                class="full-width-image"
+              />
+              <figcaption class="has-text-centered">
+                <small
+                  >Performance breakdown across all six categories for
+                  top-performing models</small
+                >
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ablation Studies -->
+    <section class="section">
+      <div class="container is-max-desktop">
+        <h2 class="title is-3 has-text-centered">Ablation Studies</h2>
+
+        <div class="columns">
+          <div class="column is-6">
+            <figure class="image">
+              <img
+                src="./static/images/frame_density.png"
+                alt="Impact of sampled frame density on performance"
+                class="full-width-image"
+              />
+              <figcaption class="has-text-centered">
+                <small
+                  >Performance vs number of sampled frames (5-50 frames)</small
+                >
+              </figcaption>
+            </figure>
+          </div>
+          <div class="column is-6">
+            <figure class="image">
+              <img
+                src="./static/images/llm_judge_sensitivity.png"
+                alt="LLM judge sensitivity analysis"
+                class="full-width-image"
+              />
+              <figcaption class="has-text-centered">
+                <small
+                  >Consistency across different LLM judges (GPT-4o-mini vs
+                  Gemini-2.0-flash)</small
+                >
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Citation -->
+    <section class="section" id="BibTeX">
+      <div class="container is-max-desktop content">
+        <h2 class="title">BibTeX</h2>
+        <pre><code>@article{li2025industryeqa,
+  title={IndustryEQA: Pushing the Frontiers of Embodied Question Answering in Industrial Scenarios},
+  author={Li, Yifan and Chen, Yuhang and Dao, Anh and Li, Lichi and Cai, Zhongyi and Tan, Zhen and Chen, Tianlong and Kong, Yu},
+  journal={arXiv preprint arXiv:2505.20640},
+  year={2025}
+}</code></pre>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="content has-text-centered">
+          <a class="icon-link" href="https://arxiv.org/pdf/2505.20640">
+            <i class="fas fa-file-pdf"></i>
+          </a>
+          <a
+            class="icon-link"
+            href="https://github.com/JackYFL/IndustryEQA"
+            class="external-link"
+          >
+            <i class="fab fa-github"></i>
+          </a>
+        </div>
+        <div class="columns is-centered">
+          <div class="column is-8">
+            <div class="content">
+              <p>
+                This website is adapted from the
+                <a href="https://github.com/nerfies/nerfies.github.io"
+                  >Nerfies template</a
+                >. The source code is available on
+                <a href="https://github.com/JackYFL/IndustryEQA">GitHub</a>.
+              </p>
+              <p>
+                IndustryEQA is designed to advance embodied AI research in
+                safety-critical industrial environments. We encourage
+                researchers to build upon this benchmark for developing more
+                robust and practically applicable embodied agents.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Navbar burger functionality
+      document.addEventListener("DOMContentLoaded", function () {
+        const burger = document.querySelector(".navbar-burger");
+        const menu = document.querySelector(".navbar-menu");
+
+        burger.addEventListener("click", function () {
+          burger.classList.toggle("is-active");
+          menu.classList.toggle("is-active");
+        });
+
+        // Carousel functionality
+        let currentSlide = 0;
+        const totalSlides = 10;
+        const container = document.getElementById("carouselContainer");
+        const prevBtn = document.getElementById("prevBtn");
+        const nextBtn = document.getElementById("nextBtn");
+        const indicators = document.querySelectorAll(".indicator");
+
+        function updateCarousel() {
+          const translateX = -currentSlide * 10; // 10% per slide
+          container.style.transform = `translateX(${translateX}%)`;
+
+          // Update indicators
+          indicators.forEach((indicator, index) => {
+            indicator.classList.toggle("active", index === currentSlide);
+          });
+
+          // Update button states
+          prevBtn.disabled = currentSlide === 0;
+          nextBtn.disabled = currentSlide === totalSlides - 1;
+        }
+
+        function nextSlide() {
+          if (currentSlide < totalSlides - 1) {
+            currentSlide++;
+            updateCarousel();
+          }
+        }
+
+        function prevSlide() {
+          if (currentSlide > 0) {
+            currentSlide--;
+            updateCarousel();
+          }
+        }
+
+        function goToSlide(slideIndex) {
+          currentSlide = slideIndex;
+          updateCarousel();
+        }
+
+        // Event listeners
+        nextBtn.addEventListener("click", nextSlide);
+        prevBtn.addEventListener("click", prevSlide);
+
+        indicators.forEach((indicator, index) => {
+          indicator.addEventListener("click", () => goToSlide(index));
+        });
+
+        // Initialize carousel
+        updateCarousel();
+
+        // Auto-play (optional)
+        setInterval(() => {
+          if (currentSlide < totalSlides - 1) {
+            nextSlide();
+          } else {
+            currentSlide = 0;
+            updateCarousel();
+          }
+        }, 5000); // Change slide every 5 seconds
+      });
+    </script>
+  </body>
+</html>
